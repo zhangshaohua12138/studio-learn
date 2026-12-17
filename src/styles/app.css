@@ -1,0 +1,84 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #1d2b3a;
+  background: #eef5ff;
+}
+
+/* 粉彩统计卡（与会议物料管理端同一视觉语言） */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+.stat-card {
+  height: 100%;
+  min-width: 0;
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(190, 215, 248, 0.55);
+  box-shadow: 0 10px 30px -12px rgba(47, 123, 255, 0.18), 0 2px 8px rgba(47, 123, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.stat-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.stat-icon.blue { background: #e3efff; color: #2f7bff; }
+.stat-icon.pink { background: #ffe7f0; color: #e7548c; }
+.stat-icon.green { background: #e2f6ec; color: #1fa36b; }
+.stat-icon.orange { background: #fff0dd; color: #e8890c; }
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1d2b3a;
+}
+.stat-label {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #7d90a6;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.toolbar .spacer { flex: 1; }
+.muted { color: #7d90a6; }
+.small { font-size: 12.5px; }
+
+/* 公众号H5通用规则（移动端用户页）：微信内置浏览器防缩放/防横滚/安全区/适老字号 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+button, a, input, textarea, select, label { touch-action: manipulation; }
+button, a { -webkit-touch-callout: none; }
+img, video, canvas { max-width: 100%; }
+@media (max-width: 768px) {
+  /* 输入框字号>=16px，避免iOS微信聚焦自动放大 */
+  input, textarea, select,
+  .el-input__inner, .el-textarea__inner, .el-select__placeholder { font-size: 16px !important; }
+  .el-input--large .el-input__wrapper { min-height: 50px; }
+  .el-button--large { min-height: 50px; font-size: 16px; }
+  .el-message { max-width: 92vw; font-size: 15px; }
+}
